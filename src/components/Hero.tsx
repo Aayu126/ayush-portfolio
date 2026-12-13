@@ -37,7 +37,7 @@ export function Hero() {
     <section
       ref={heroRef}
       id="home"
-      className="relative overflow-hidden border-b-[1.5px] py-14 sm:py-20 lg:py-24"
+      className="relative overflow-hidden border-b-[1.5px] pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
       style={{
         borderColor: 'var(--border)',
         backgroundImage: 'radial-gradient(var(--border-subtle) 1px, transparent 1px)',
