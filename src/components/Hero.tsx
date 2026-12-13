@@ -74,7 +74,7 @@ export function Hero() {
             {/* Main Heading */}
             <h1
               data-hero-stagger
-              className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-[3.75rem] lg:leading-[1.06]"
+              className="text-[clamp(2rem,5vw,3.75rem)] font-extrabold leading-[1.08] tracking-tight"
               style={{ color: 'var(--ink)' }}
             >
               {profile.hero.heading}

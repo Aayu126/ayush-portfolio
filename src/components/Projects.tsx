@@ -185,7 +185,7 @@ export function Projects() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               onClick={(e) => e.stopPropagation()}
-              className="card-editorial relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-lg p-6 sm:p-8"
+              className="card-editorial relative max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-lg p-5 sm:p-8"
               style={{ backgroundColor: 'var(--paper)' }}
             >
               <button
