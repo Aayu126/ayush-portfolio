@@ -105,8 +105,8 @@ export function Contact() {
                 Direct Channels
               </h3>
               <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
-                Open to Frontend, Full-Stack, and AI/ML opportunities. Feel free to reach out via the form or connect
-                directly.
+                Have an opportunity or project in mind? I&apos;d be happy to connect. Send me a message and I&apos;ll
+                get back to you.
               </p>
 
               <div className="mt-5 space-y-3">
