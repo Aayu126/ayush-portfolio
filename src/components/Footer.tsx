@@ -68,7 +68,7 @@ export function Footer() {
           className="mt-8 border-t pt-6 font-mono text-xs"
           style={{ borderColor: 'var(--border-subtle)', color: 'var(--muted)' }}
         >
-          © {year} {profile.fullName}. Built with React, TypeScript &amp; Tailwind CSS.
+          © {year} {profile.fullName}.
         </div>
       </div>
     </footer>
