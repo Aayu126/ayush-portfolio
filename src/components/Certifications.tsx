@@ -32,11 +32,11 @@ export function Certifications() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.35, delay: idx * 0.06 }}
-              className="card-editorial rounded-lg p-5"
+              className="card-editorial group rounded-lg p-5"
               style={{ backgroundColor: 'var(--paper)' }}
             >
               <div className="flex items-center justify-between">
-                <Award className="h-5 w-5" style={{ color: 'var(--blaze)' }} />
+                <Award className="h-5 w-5 transition-transform duration-200 group-hover:scale-110" style={{ color: 'var(--blaze)' }} />
                 <span className="tag-mono rounded text-[10px]">{cert.tag}</span>
               </div>
               <h3 className="mt-4 text-base font-bold leading-snug" style={{ color: 'var(--ink)' }}>

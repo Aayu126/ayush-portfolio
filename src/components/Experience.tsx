@@ -1,6 +1,11 @@
+import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Briefcase, Code2 } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { experiences, projects } from '../data/projects';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const journeyProjectIds = new Set([
   'calyx-ai',
@@ -13,9 +18,34 @@ const journeyProjectIds = new Set([
 
 export function Experience() {
   const independentProjects = projects.filter((p) => journeyProjectIds.has(p.id));
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !sectionRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>('[data-timeline-track]').forEach((track) => {
+        gsap.from(track, {
+          scaleY: 0,
+          transformOrigin: 'top center',
+          duration: 0.8,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: track,
+            start: 'top 85%',
+            once: true,
+          },
+        });
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section
+      ref={sectionRef}
       id="experience"
       className="border-b-[1.5px] py-16 sm:py-20"
       style={{ backgroundColor: 'var(--paper-alt)', borderColor: 'var(--border)' }}
@@ -44,7 +74,7 @@ export function Experience() {
             </h3>
           </div>
 
-          <div className="relative space-y-6 border-l-[1.5px] pl-6 sm:pl-8" style={{ borderColor: 'var(--border)' }}>
+          <div data-timeline-track className="relative space-y-6 border-l-[1.5px] pl-6 sm:pl-8" style={{ borderColor: 'var(--border)' }}>
             {experiences.map((exp, idx) => (
               <motion.div
                 key={`${exp.company}-${exp.period}`}

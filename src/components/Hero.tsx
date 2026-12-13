@@ -30,7 +30,36 @@ export function Hero() {
       );
     }, heroRef);
 
-    return () => ctx.revert();
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 1024px) and (pointer: fine)', () => {
+      const photo = heroRef.current?.querySelector('[data-hero-photo]') as HTMLElement | null;
+      if (!photo) return;
+      const xTo = gsap.quickTo(photo, 'x', { duration: 0.4, ease: 'power2.out' });
+      const yTo = gsap.quickTo(photo, 'y', { duration: 0.4, ease: 'power2.out' });
+      const onMove = (e: MouseEvent) => {
+        const rect = heroRef.current!.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        xTo(nx * 10);
+        yTo(ny * 10);
+      };
+      const onLeave = () => {
+        xTo(0);
+        yTo(0);
+      };
+      const el = heroRef.current!;
+      el.addEventListener('mousemove', onMove, { passive: true });
+      el.addEventListener('mouseleave', onLeave);
+      return () => {
+        el.removeEventListener('mousemove', onMove);
+        el.removeEventListener('mouseleave', onLeave);
+      };
+    });
+
+    return () => {
+      mm.revert();
+      ctx.revert();
+    };
   }, []);
 
   return (
