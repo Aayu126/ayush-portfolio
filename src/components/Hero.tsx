@@ -1,11 +1,41 @@
+import { useEffect, useRef } from 'react';
 import { ArrowRight, Download, Github, Linkedin, MapPin } from 'lucide-react';
-import { motion } from 'framer-motion';
+import gsap from 'gsap';
 import profilePhoto from '../assets/images/ayush-profile.jpg';
 import { profile } from '../data/profile';
 
 export function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !heroRef.current) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl.from('[data-hero-stagger]', {
+        y: 20,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.08,
+      }).from(
+        '[data-hero-photo]',
+        {
+          clipPath: 'inset(0 0 100% 0)',
+          opacity: 0,
+          duration: 0.7,
+          ease: 'power2.out',
+        },
+        '-=0.35',
+      );
+    }, heroRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
+      ref={heroRef}
       id="home"
       className="relative overflow-hidden border-b-[1.5px] py-14 sm:py-20 lg:py-24"
       style={{
@@ -17,13 +47,10 @@ export function Hero() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid items-center gap-10 lg:grid-cols-[1.22fr_1fr] lg:gap-12">
           {/* Left Column (~55%) — Editorial Intro */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
-          >
+          <div>
             {/* Availability Badge */}
             <div
+              data-hero-stagger
               className="mb-6 inline-flex items-center gap-2.5 rounded-md border-[1.5px] px-3 py-1.5 font-mono text-xs font-medium"
               style={{
                 backgroundColor: 'var(--paper-alt)',
@@ -46,6 +73,7 @@ export function Hero() {
 
             {/* Main Heading */}
             <h1
+              data-hero-stagger
               className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-[3.75rem] lg:leading-[1.06]"
               style={{ color: 'var(--ink)' }}
             >
@@ -54,6 +82,7 @@ export function Hero() {
 
             {/* Supporting Headline */}
             <p
+              data-hero-stagger
               className="mt-4 text-xl font-bold leading-snug sm:text-2xl"
               style={{ color: 'var(--blaze)' }}
             >
@@ -62,6 +91,7 @@ export function Hero() {
 
             {/* Short Description */}
             <p
+              data-hero-stagger
               className="mt-4 max-w-2xl text-base leading-relaxed sm:text-lg"
               style={{ color: 'var(--muted)' }}
             >
@@ -70,6 +100,7 @@ export function Hero() {
 
             {/* Location & Role Metadata */}
             <div
+              data-hero-stagger
               className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs sm:text-sm"
               style={{ color: 'var(--muted)' }}
             >
@@ -82,7 +113,7 @@ export function Hero() {
             </div>
 
             {/* Primary & Secondary CTAs */}
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div data-hero-stagger className="mt-8 flex flex-wrap items-center gap-3.5">
               <a href="#projects" className="btn-primary rounded-md px-5 py-3 text-sm sm:text-base">
                 <span>View Projects</span>
                 <ArrowRight className="h-4 w-4" />
@@ -119,16 +150,11 @@ export function Hero() {
                 <span className="hidden sm:inline">LinkedIn</span>
               </a>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Column (~45%) — Uploaded Photograph in Large Editorial Frame */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: [0.2, 0.8, 0.2, 1] }}
-            className="flex justify-center lg:justify-end"
-          >
-            <div className="relative w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[400px]">
+          <div className="flex justify-center lg:justify-end">
+            <div data-hero-photo className="relative w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[400px]">
               <div className="card-editorial overflow-hidden rounded-lg p-2.5">
                 <div
                   className="relative aspect-[4/5] w-full overflow-hidden rounded-md border-[1.5px] lg:h-[430px]"
@@ -156,7 +182,7 @@ export function Hero() {
                 {profile.name}
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
