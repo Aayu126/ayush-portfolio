@@ -1,0 +1,160 @@
+import { ArrowRight, Download, Github, Linkedin, MapPin } from 'lucide-react';
+import { motion } from 'framer-motion';
+import profilePhoto from '../assets/images/ayush-profile.jpg';
+import { profile } from '../data/profile';
+
+export function Hero() {
+  return (
+    <section
+      id="home"
+      className="relative overflow-hidden border-b-[1.5px] py-14 sm:py-20 lg:py-24"
+      style={{ borderColor: 'var(--border)' }}
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.22fr_1fr] lg:gap-12">
+          {/* Left Column (~55%) — Editorial Intro */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
+          >
+            {/* Availability Badge */}
+            <div
+              className="mb-6 inline-flex items-center gap-2.5 rounded-md border-[1.5px] px-3 py-1.5 font-mono text-xs font-medium"
+              style={{
+                backgroundColor: 'var(--paper-alt)',
+                borderColor: 'var(--border)',
+                color: 'var(--ink)',
+              }}
+            >
+              <span className="relative flex h-2 w-2">
+                <span
+                  className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75"
+                  style={{ backgroundColor: 'var(--blaze)' }}
+                />
+                <span
+                  className="relative inline-flex h-2 w-2 rounded-full"
+                  style={{ backgroundColor: 'var(--blaze)' }}
+                />
+              </span>
+              <span>{profile.availability}</span>
+            </div>
+
+            {/* Main Heading */}
+            <h1
+              className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-[3.75rem] lg:leading-[1.06]"
+              style={{ color: 'var(--ink)' }}
+            >
+              {profile.hero.heading}
+            </h1>
+
+            {/* Supporting Headline */}
+            <p
+              className="mt-4 text-xl font-bold leading-snug sm:text-2xl"
+              style={{ color: 'var(--blaze)' }}
+            >
+              {profile.hero.subheading}
+            </p>
+
+            {/* Short Description */}
+            <p
+              className="mt-4 max-w-2xl text-base leading-relaxed sm:text-lg"
+              style={{ color: 'var(--muted)' }}
+            >
+              {profile.hero.description}
+            </p>
+
+            {/* Location & Role Metadata */}
+            <div
+              className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs sm:text-sm"
+              style={{ color: 'var(--muted)' }}
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="h-4 w-4" style={{ color: 'var(--blaze)' }} />
+                {profile.location}
+              </span>
+              <span>•</span>
+              <span>{profile.role}</span>
+            </div>
+
+            {/* Primary & Secondary CTAs */}
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <a href="#projects" className="btn-primary rounded-md px-5 py-3 text-sm sm:text-base">
+                <span>View Projects</span>
+                <ArrowRight className="h-4 w-4" />
+              </a>
+
+              <a
+                href={profile.resumeUrl}
+                download="Ayush_Chavan_Resume.pdf"
+                className="btn-secondary rounded-md px-5 py-3 text-sm sm:text-base"
+              >
+                <Download className="h-4 w-4" />
+                <span>Download Resume</span>
+              </a>
+
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Ayush Chavan on GitHub"
+                className="btn-secondary rounded-md px-3.5 py-3 text-sm"
+              >
+                <Github className="h-4 w-4" />
+                <span className="hidden sm:inline">GitHub</span>
+              </a>
+
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Ayush Chavan on LinkedIn"
+                className="btn-secondary rounded-md px-3.5 py-3 text-sm"
+              >
+                <Linkedin className="h-4 w-4" />
+                <span className="hidden sm:inline">LinkedIn</span>
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Right Column (~45%) — Uploaded Photograph in Large Editorial Frame */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: [0.2, 0.8, 0.2, 1] }}
+            className="flex justify-center lg:justify-end"
+          >
+            <div className="relative w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[400px]">
+              <div className="card-editorial overflow-hidden rounded-lg p-2.5">
+                <div
+                  className="relative aspect-[4/5] w-full overflow-hidden rounded-md border-[1.5px] lg:h-[430px]"
+                  style={{ borderColor: 'var(--border)' }}
+                >
+                  <img
+                    src={profilePhoto}
+                    alt="Ayush Vijay Chavan — Full-Stack Developer and AI/ML Engineer"
+                    className="h-full w-full object-cover object-top"
+                    loading="eager"
+                  />
+                </div>
+              </div>
+
+              {/* Tilted Editorial Name Sticker (BugBlazer-style) */}
+              <div
+                className="absolute -bottom-3 -left-2 z-10 -rotate-3 rounded-md border-2 px-3.5 py-1.5 font-mono text-xs font-bold sm:text-sm"
+                style={{
+                  backgroundColor: 'var(--paper)',
+                  color: 'var(--ink)',
+                  borderColor: 'var(--border)',
+                  boxShadow: '3px 3px 0 var(--shadow)',
+                }}
+              >
+                {profile.name}
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}

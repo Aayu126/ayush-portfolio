@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+backend/.venv/
+__pycache__/
+*.py[cod]
+
+# Build outputs
+dist/
+
+# Environment & local databases
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+*.db
+*.sqlite3
+
+# IDE & OS
+.DS_Store
+.pytest_cache/
