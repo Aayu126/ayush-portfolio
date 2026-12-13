@@ -8,7 +8,11 @@ export function Hero() {
     <section
       id="home"
       className="relative overflow-hidden border-b-[1.5px] py-14 sm:py-20 lg:py-24"
-      style={{ borderColor: 'var(--border)' }}
+      style={{
+        borderColor: 'var(--border)',
+        backgroundImage: 'radial-gradient(var(--border-subtle) 1px, transparent 1px)',
+        backgroundSize: '24px 24px',
+      }}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid items-center gap-10 lg:grid-cols-[1.22fr_1fr] lg:gap-12">

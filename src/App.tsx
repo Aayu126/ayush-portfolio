@@ -1,4 +1,5 @@
 import { Navbar } from './components/Navbar';
+import { ScrollProgress } from './components/ScrollProgress';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Skills } from './components/Skills';
@@ -14,6 +15,7 @@ import { Footer } from './components/Footer';
 export function App() {
   return (
     <div className="min-h-screen" style={{ backgroundColor: 'var(--paper)', color: 'var(--ink)' }}>
+      <ScrollProgress />
       <Navbar />
       <main>
         <Hero />
