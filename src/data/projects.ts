@@ -181,7 +181,7 @@ export const projects: ProjectItem[] = [
       'Responsive layout for desktop and mobile learners.',
       'Deployed on Vercel.',
     ],
-    liveUrl: 'https://course-app-theta-two.vercel.app/login',
+    liveUrl: 'https://course-app-umber.vercel.app/',
     githubUrl: 'https://github.com/Aayu126/course-app',
     image: courseAppImg,
   },
