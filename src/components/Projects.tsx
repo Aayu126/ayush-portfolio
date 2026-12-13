@@ -1,10 +1,37 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Github, Layers, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { projects, type ProjectItem } from '../data/projects';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function Projects() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !gridRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('[data-project-card]', {
+        y: 22,
+        opacity: 0,
+        duration: 0.5,
+        stagger: 0.08,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: gridRef.current,
+          start: 'top 85%',
+          once: true,
+        },
+      });
+    }, gridRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section id="projects" className="border-b-[1.5px] py-16 sm:py-20" style={{ borderColor: 'var(--border)' }}>
@@ -30,14 +57,11 @@ export function Projects() {
           </p>
         </motion.div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, idx) => (
-            <motion.article
+        <div ref={gridRef} className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => (
+            <article
               key={project.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.35, delay: idx * 0.05 }}
+              data-project-card
               className="card-editorial group flex flex-col justify-between overflow-hidden rounded-lg"
             >
               <div>
@@ -141,7 +165,7 @@ export function Projects() {
                   <span>Details</span>
                 </button>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>
