@@ -2,8 +2,11 @@ import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import { Check, Copy, Github, Linkedin, Mail, Send } from 'lucide-react';
 import { profile } from '../data/profile';
+import { sendContactEmail } from '../services/emailjs';
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const COOLDOWN_MS = 15_000;
 
 export function Contact() {
   const [name, setName] = useState('');
@@ -14,8 +17,7 @@ export function Contact() {
   const [status, setStatus] = useState<FormStatus>('idle');
   const [feedback, setFeedback] = useState('');
   const [copied, setCopied] = useState(false);
-
-  const accessKey = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
+  const [lastSubmittedAt, setLastSubmittedAt] = useState(0);
 
   const handleCopyEmail = async () => {
     try {
@@ -29,19 +31,34 @@ export function Contact() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (botcheck) return;
+    if (botcheck || status === 'submitting') return;
 
-    if (!name.trim() || !email.trim() || !subject.trim() || !message.trim()) {
+    const cleanName = name.trim();
+    const cleanEmail = email.trim();
+    const cleanSubject = subject.trim();
+    const cleanMessage = message.trim();
+
+    if (!cleanName || !cleanEmail || !cleanSubject || !cleanMessage) {
       setStatus('error');
       setFeedback('Please fill in all required fields.');
       return;
     }
 
-    if (!accessKey) {
+    if (!EMAIL_REGEX.test(cleanEmail)) {
       setStatus('error');
-      setFeedback(
-        `Contact form key is not configured yet. Please email me directly at ${profile.email} or use the Copy Email button.`,
-      );
+      setFeedback('Please enter a valid email address.');
+      return;
+    }
+
+    if (cleanMessage.length < 10 || cleanMessage.length > 5000) {
+      setStatus('error');
+      setFeedback('Message must be between 10 and 5000 characters.');
+      return;
+    }
+
+    if (Date.now() - lastSubmittedAt < COOLDOWN_MS) {
+      setStatus('error');
+      setFeedback('Please wait a few seconds before sending another message.');
       return;
     }
 
@@ -49,34 +66,25 @@ export function Contact() {
     setFeedback('');
 
     try {
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: accessKey,
-          name: name.trim(),
-          email: email.trim(),
-          subject: subject.trim(),
-          message: message.trim(),
-          from_name: 'Ayush Portfolio Contact Form',
-        }),
+      await sendContactEmail({
+        user_name: cleanName,
+        user_email: cleanEmail,
+        subject: cleanSubject,
+        message: cleanMessage,
       });
 
-      const data = await response.json();
-      if (response.ok && data.success) {
-        setStatus('success');
-        setFeedback('Thanks for reaching out! Your message has been sent.');
-        setName('');
-        setEmail('');
-        setSubject('');
-        setMessage('');
-      } else {
-        setStatus('error');
-        setFeedback(data.message || 'Something went wrong. Please try again or email me directly.');
-      }
+      setLastSubmittedAt(Date.now());
+      setStatus('success');
+      setFeedback('Message sent successfully! Thank you for reaching out.');
+      setName('');
+      setEmail('');
+      setSubject('');
+      setMessage('');
     } catch {
       setStatus('error');
-      setFeedback('Network error. Please try again or use the direct email option.');
+      setFeedback(
+        `Unable to send message right now. Please try again or email me directly at ${profile.email}.`,
+      );
     }
   };
 
@@ -268,7 +276,7 @@ export function Contact() {
               className="btn-primary rounded-md px-5 py-3 text-sm disabled:opacity-60"
             >
               <Send className="h-4 w-4" />
-              <span>{status === 'submitting' ? 'Sending...' : 'Send Message'}</span>
+              <span>{status === 'submitting' ? 'Sending Message...' : 'Send Message'}</span>
             </button>
           </form>
         </div>
