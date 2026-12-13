@@ -28,7 +28,7 @@ export const projects: ProjectItem[] = [
     title: 'Suedo Atelier',
     category: 'Full-Stack Luxury E-Commerce',
     summary:
-      'High-performing, customizable luxury online store built with React 18 and FastAPI, featuring sub-200ms API responses, dual payment gateways, and a real-time multi-currency Forex converter.',
+      'Full-stack online store built with React 18 and FastAPI, featuring Razorpay and Stripe payments and a multi-currency Forex converter.',
     problem:
       'Luxury e-commerce requires fast page loads, secure international and local payment flows, and real-time currency conversion without hitting external exchange-rate API rate limits.',
     contribution:
@@ -49,7 +49,7 @@ export const projects: ProjectItem[] = [
     title: 'Calyx AI',
     category: 'Multi-Modal AI Assistant',
     summary:
-      'A multi-modal AI assistant combining LLM chat interaction, text-to-image generation, and bidirectional voice recognition with an accessible, audio-visualizing frontend.',
+      'AI assistant web app combining LLM chat, text-to-image generation, and voice input/output in a responsive React.js interface.',
     problem:
       'Integrating multiple AI modalities (chat, vision/image generation, speech-to-text, and text-to-speech) into a single responsive interface without blocking the main UI thread.',
     contribution:
@@ -70,7 +70,7 @@ export const projects: ProjectItem[] = [
     title: 'Ai_Security_Engineer',
     category: 'Security Auditing CLI',
     summary:
-      'Open-source, local-first application security auditing CLI built in Python to help developers inspect codebases for common security issues.',
+      'Local-first Python command-line tool that scans application codebases for common security issues.',
     problem:
       'Developers need a fast, local-first way to run security audits on application codebases without sending proprietary code to external cloud scanners.',
     contribution:

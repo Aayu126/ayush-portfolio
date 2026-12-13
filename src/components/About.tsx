@@ -4,23 +4,23 @@ import { Code2, Cpu, Database, Sparkles } from 'lucide-react';
 const pillars = [
   {
     icon: Code2,
-    title: 'Full-Stack Engineering',
-    text: 'Building responsive SPAs with React 18, Next.js, and TypeScript paired with FastAPI and MySQL backends.',
+    title: 'Frontend Development',
+    text: 'Built responsive web interfaces using React.js, TypeScript, HTML5, CSS3, and Tailwind CSS.',
   },
   {
     icon: Cpu,
-    title: 'AI/ML & Multi-Modal Systems',
-    text: 'Integrating LLMs, image generation, Whisper STT, and Web Speech TTS into non-blocking user experiences.',
+    title: 'AI & Machine Learning',
+    text: 'Integrated Generative AI, LLM chat, image generation, and voice tools into practical web apps.',
   },
   {
     icon: Database,
-    title: 'Data & Performance',
-    text: 'Optimizing Core Web Vitals, in-memory caching, and relational data models for sub-200ms API responses.',
+    title: 'Backend & Databases',
+    text: 'Developed REST APIs with Python, FastAPI, Node.js, MySQL, and SQLAlchemy ORM.',
   },
   {
     icon: Sparkles,
-    title: 'Design-First Craft',
-    text: 'Translating Figma concepts into accessible, WCAG-aligned interfaces with clean component architecture.',
+    title: 'UI Design & Tooling',
+    text: 'Designed clean layouts in Figma and deployed projects using Git, GitHub, Vercel, and Render.',
   },
 ];
 
@@ -38,7 +38,7 @@ export function About() {
             01 // About Me
           </p>
           <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl" style={{ color: 'var(--ink)' }}>
-            Engineering practical products with clarity &amp; speed.
+            Building useful software with clear code.
           </h2>
         </motion.div>
 
@@ -52,20 +52,19 @@ export function About() {
             style={{ color: 'var(--muted)' }}
           >
             <p>
-              I&apos;m a Computer Science Engineering graduate specializing in{' '}
-              <strong style={{ color: 'var(--ink)' }}>Artificial Intelligence and Machine Learning</strong> from Sandip
-              University, Nashik. My focus sits at the intersection of modern frontend craft, reliable backend
-              architecture, and applied AI.
+              I hold a <strong style={{ color: 'var(--ink)' }}>B.Tech in Computer Science Engineering (AI &amp; ML)</strong>{' '}
+              from Sandip University, Nashik. I enjoy building websites and full-stack web applications that are easy to
+              use and reliable.
             </p>
             <p>
-              Across internships, client work, and personal builds, I&apos;ve designed and shipped full-stack
-              applications using <strong style={{ color: 'var(--ink)' }}>React 18, TypeScript, Python, FastAPI,</strong>{' '}
-              and <strong style={{ color: 'var(--ink)' }}>MySQL</strong>—including dual payment gateways (Razorpay &amp;
-              Stripe), real-time Forex caching, and multi-modal AI assistants.
+              Through internships, client projects, and personal builds, I have worked with{' '}
+              <strong style={{ color: 'var(--ink)' }}>React.js, JavaScript, TypeScript, Python, FastAPI,</strong> and{' '}
+              <strong style={{ color: 'var(--ink)' }}>MySQL</strong>. My work includes e-commerce stores with Razorpay
+              and Stripe payments, AI assistants, and responsive booking platforms.
             </p>
             <p>
-              I care deeply about measurable performance, clean component systems, and solving real-world problems
-              through thoughtful software.
+              I am focused on writing clean code, learning from real-world projects, and growing as a Frontend, Full
+              Stack, or AI/ML Developer.
             </p>
           </motion.div>
 

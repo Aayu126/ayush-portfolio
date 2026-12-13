@@ -2,7 +2,7 @@ export const profile = {
   name: 'Ayush Chavan',
   fullName: 'Ayush Vijay Chavan',
   handle: 'ayush.dev',
-  role: 'Full-Stack Developer & AI/ML Engineer',
+  role: 'Full Stack Developer & AI/ML Engineer',
   location: 'Mumbai, Maharashtra',
   availability: 'Open to Frontend & Full-Stack Developer Opportunities',
   email: 'ayushchavan1980@gmail.com',
@@ -12,9 +12,9 @@ export const profile = {
   resumeUrl: '/Ayush_Chavan_Resume.pdf',
   hero: {
     heading: "Hi, I'm Ayush Chavan.",
-    subheading: 'Building Digital Experiences with Code, Creativity & AI.',
+    subheading: 'Full Stack Developer building fast web apps and AI-powered tools.',
     description:
-      "I'm a Computer Science graduate passionate about building modern web applications, exploring AI-powered solutions, and transforming ideas into useful digital products.",
+      'I am a Computer Science (AI & ML) graduate who builds responsive web applications with React.js, TypeScript, Python, FastAPI, and MySQL.',
   },
   education: {
     degree: 'B.Tech in Computer Science Engineering (AI/ML)',
